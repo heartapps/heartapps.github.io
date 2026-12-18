@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Get it with F-Droid · Story Heart</title>
+  <meta name="description" content="Get Story Heart from its own F-Droid repository, with new versions arriving by themselves.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="heart.css">
+  <link rel="stylesheet" href="theme.css?v=7">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main id="top">
+
+  <header class="bar wrap">
+    <a class="brand" href="index.html" aria-label="Story Heart home"><img src="assets/icon.png" width="40" height="40" alt="">Story Heart</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="fdroid.html" aria-current="page">F-Droid</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <a class="button button-small" href="https://github.com/inigo-code/story-heart/releases/latest/download/storyheart.apk">Download</a>
+  </header>
+
+  <article class="doc wrap">
+    <div class="fdroid-marks">
+      <img src="assets/icon.png" width="64" height="64" alt="Story Heart">
+      <span aria-hidden="true">+</span>
+      <img src="assets/fdroid.png" width="64" height="64" alt="F-Droid">
+    </div>
+    <h1 class="h2">Get it with F-Droid</h1>
+    <p class="lede">Add Story Heart's repository to F-Droid once, and every new version arrives like any other app update.</p>
+
+    <div class="doc-body">
+      <h2>On your phone</h2>
+      <a class="button fdroid-add" href="fdroidrepos://heartapps.github.io/story-heart/fdroid/repo?fingerprint=5FDE0E7C1BC7EC3C7BB8FC38097FE5B88A34391429EA5704A0505AC0FA8C471B">Add to F-Droid</a>
+      <ol>
+        <li>Install <a href="https://f-droid.org">F-Droid</a> (or Neo Store, Droid-ify) if you don't have it.</li>
+        <li>Tap <b>Add to F-Droid</b> above and confirm.</li>
+        <li>Search for <b>Story Heart</b> in F-Droid and install it.</li>
+      </ol>
+      <p>If the button does nothing, open F-Droid, go to Settings, Repositories, <b>+</b>, and paste the address below.</p>
+
+      <h2>From another screen</h2>
+      <p>In F-Droid, go to Settings, Repositories, <b>+</b>, and scan this code.</p>
+      <img class="fdroid-qr" src="assets/fdroid-qr.png" width="300" height="300" alt="QR code for the Story Heart F-Droid repository">
+
+      <h2>Repository details</h2>
+      <p><b>Address</b></p>
+      <p class="fdroid-code">https://heartapps.github.io/story-heart/fdroid/repo</p>
+      <p><b>Fingerprint (SHA-256)</b></p>
+      <p class="fdroid-code">5F DE 0E 7C 1B C7 EC 3C 7B B8 FC 38 09 7F E5 B8 8A 34 39 14 29 EA 57 04 A0 50 5A C0 FA 8C 47 1B</p>
+      <p>F-Droid checks the repository against this fingerprint, so you only ever get files signed for Story Heart.</p>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li>It's the same signed APK as the <a href="https://github.com/inigo-code/story-heart/releases/latest">GitHub release</a>, so F-Droid also keeps an APK you installed from here up to date, and your diary stays.</li>
+        <li>Smaller improvements still arrive inside the app by themselves; F-Droid brings the bigger versions.</li>
+        <li>This is Story Heart's own repository, not the main F-Droid one, so the app appears in F-Droid's search only after you add it.</li>
+        <li>F-Droid marks the app <i>NonFreeNet</i> because podcast charts and search come from Apple's podcast directory, book search falls back to Google Books, and the app checks Expo for smaller updates (you can turn that off in You).</li>
+      </ul>
+    </div>
+  </article>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-last"><p>© 2026 Inigo. Story Heart is free, with an optional Premium, and has no ads.</p><a href="index.html">Story Heart home</a></div>
+  </div>
+</footer>
+
+<script src="heart.js" defer></script>
+</body>
+</html>
