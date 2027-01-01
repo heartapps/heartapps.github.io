@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<title>Prompt Heart</title>
+<link rel="icon" type="image/png" href="icon.png">
+<!--
+  Where Google sends its answer after "Continue with Google" (Prompt Heart: src/lib/googleAuth.ts). The answer is after
+  the #, so it never reaches a server. This page hands it to the app. It only
+  works together with the secret kept on the phone where the sign-in began.
+-->
+<style>
+  :root { color-scheme: light dark; --bg: #F6F4EF; --ink: #1C1A17; --muted: #5F5A53; --act: #3DB48A; --on: #1C1A17; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121110; --ink: #EFEDEA; --muted: #B3ACA2; --act: #7FD8B4; --on: #111418; } }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; justify-items: center; gap: 14px; padding: 24px; text-align: center; max-width: 340px; }
+  img { width: 72px; height: 72px; border-radius: 17px; }
+  h1 { font-size: 24px; line-height: 1.2; font-weight: 700; margin: 6px 0 0; }
+  p { margin: 0; color: var(--muted); }
+  a { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 25px; background: var(--act); color: var(--on); font-weight: 600; text-decoration: none; margin-top: 8px; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main hidden>
+  <img src="icon.png" alt="">
+  <h1 id="title"></h1>
+  <p id="say"></p>
+  <a id="go"></a>
+</main>
+<script>
+  (function () {
+    var answer = location.hash.slice(1);
+    // Out of the address bar and the browser's history.
+    history.replaceState(null, '', location.pathname);
+    var state = (/(?:^|&)state=([^&]*)/.exec(answer) || [])[1] || '';
+    var show = function (title, say, label, href) {
+      document.getElementById('title').textContent = title;
+      document.getElementById('say').textContent = say;
+      var go = document.getElementById('go');
+      go.textContent = label;
+      go.href = href;
+      document.querySelector('main').hidden = false;
+    };
+    if (/^app\./.test(state)) {
+      var link = 'intent://signed-in?' + answer + '#Intent;scheme=promptnotes;package=com.inigocode.promptheart;end';
+      show('Back to Prompt Heart', 'If the app doesn’t open by itself, tap the button. You can close this page afterwards.', 'Open Prompt Heart', link);
+      location.href = link;
+    } else {
+      show('Nothing to do here', 'This page only finishes signing in with Google.', 'Go to Prompt Heart', './');
+    }
+  })();
+</script>
+</body>
+</html>

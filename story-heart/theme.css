@@ -1,0 +1,117 @@
+/* Story Heart: the app's look (Story Heart's DESIGN.md). White paper by day, black after dark, ink for the one action;
+   colour comes only from the books' covers and the story flame. Newsreader on the titles, Inter for reading, Noto
+   Serif Tamil beside them. Colours match the app's theme.ts. */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F3F0;
+  --surface-2: #EFEEEC;
+  --ink: #111111;
+  --muted: #5F5F64;
+  --accent: #111111;
+  --accent-ink: #FFFFFF;
+  --accent-hover: #333333;
+  --field: #F2843A;
+  --field-ink: #111111;
+  --flame: #F2843A;
+  --flame-soft: #FFF1E6;
+  --paper: #FBF6EC;
+  --free: #1F7A4D;
+  --font-display: 'Newsreader', 'Noto Serif Tamil', Georgia, serif;
+  --font-tamil: 'Noto Serif Tamil', 'Newsreader', serif;
+  --font-text: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display-weight: 500;
+  --display-track: -0.025em;
+  --display-case: none;
+  --s-h1: clamp(2.75rem, 1.2rem + 5.2vw, 5.75rem);
+  --shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B0B0C;
+    --surface: #161617;
+    --surface-2: #202022;
+    --ink: #F2F1EF;
+    --muted: #B5B4B0;
+    --accent: #F2F1EF;
+    --accent-ink: #111111;
+    --accent-hover: #FFFFFF;
+    --flame-soft: #2A1A0F;
+    --paper: #1C1915;
+    --free: #6FCF9B;
+    --shadow: 0 30px 70px -28px rgb(0 0 0 / 0.7);
+  }
+}
+
+.brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
+.brand img { border-radius: 11px; }
+.h1 em, .h2 em { font-style: italic; }
+.ta { font-family: var(--font-tamil); line-height: 1.7; }
+
+/* The hero: the promise beside Home. */
+.hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+.hero .phone { width: min(100%, 330px); }
+.hero-text { display: grid; gap: 32px; }
+.flame { color: var(--flame); }
+
+/* A kept quote on paper, as in the app's Quotes. */
+.quote {
+  max-width: 34rem;
+  padding: 28px 30px 22px;
+  border-radius: 22px;
+  background: var(--paper);
+  border-left: 4px solid var(--flame);
+  text-align: left;
+}
+.quote p { font: 400 clamp(1.2rem, 0.95rem + 0.9vw, 1.6rem)/1.45 var(--font-display); font-style: italic; }
+.quote p.ta { font-style: normal; font-family: var(--font-tamil); font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.4rem); line-height: 1.75; }
+.quote small { display: block; margin-top: 12px; color: var(--muted); font-size: var(--s-small); }
+
+/* The free library's numbers. */
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 28px 40px; margin-top: clamp(2rem, 4vw, 3rem); }
+.counts div { display: grid; gap: 6px; align-content: start; }
+.counts span { max-width: 26ch; }
+#library .quote { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.counts b { font: var(--display-weight) clamp(2rem, 1.4rem + 2vw, 3rem)/1.05 var(--font-display); letter-spacing: var(--display-track); }
+.counts span { color: var(--muted); font-size: var(--s-small); }
+
+.way-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--field); color: var(--field-ink); font-weight: 700; }
+
+/* Pages of plain text: the privacy policy and deleting an account. */
+.doc { max-width: 46rem; padding-block: clamp(3rem, 7vw, 6rem); }
+.doc h1 { margin-bottom: 18px; }
+.doc .lede { max-width: 40ch; }
+.doc-date { margin-top: 14px; color: var(--muted); font-size: var(--s-small); }
+.doc-body { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.doc-body h2 { font: var(--display-weight) var(--s-head)/1.2 var(--font-display); margin: 2.4em 0 0.6em; }
+.doc-body h2:first-child { margin-top: 0; }
+.doc-body p + p, .doc-body p + ul, .doc-body ul + p, .doc-body table + p, .doc-body p + table { margin-top: 0.9em; }
+.doc-body ul { display: grid; gap: 10px; padding-left: 1.2em; list-style: disc; }
+.doc-body a { color: inherit; text-decoration-color: var(--flame); text-underline-offset: 3px; }
+.doc-body b { font-weight: 600; }
+.doc-note { margin-top: 1.2em; padding: 18px 20px; border-radius: 20px; background: var(--surface); }
+.doc-body table { width: 100%; border-collapse: collapse; font-size: var(--s-small); }
+.doc-body th, .doc-body td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc-body th { font-weight: 600; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 680px) {
+  .hero .phone { width: min(78%, 320px); }
+  .quote { padding: 24px 22px 18px; }
+  .doc-body table { display: block; overflow-x: auto; }
+}
+
+/* The F-Droid page. */
+.fdroid-marks { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; color: var(--muted); font-size: 1.4rem; }
+.fdroid-marks img { border-radius: 16px; }
+.doc-body ol { display: grid; gap: 10px; padding-left: 1.4em; list-style: decimal; margin-top: 0.9em; }
+.doc-body ol + p, .doc-body .button + ol { margin-top: 0.9em; }
+.doc-body .fdroid-code { padding: 10px 14px; border-radius: 12px; background: var(--surface); font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
+
+/* Before the first release the header button says "Coming soon"; keep it on one line. */
+.bar .button-small { white-space: nowrap; }
+.doc-body a.fdroid-add { margin-top: 4px; color: var(--accent-ink); text-decoration: none; }
+.fdroid-qr { display: block; width: min(300px, 100%); height: auto; margin-top: 16px; border-radius: 16px; }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>You're invited · Story Heart</title>
+  <meta name="description" content="A friend invited you to read along with them on Story Heart.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ground: #ffffff; --ink: #111113; --muted: #6b6b70; --line: #e4e4e7; --button: #111113; --on-button: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ground: #0b0b0c; --ink: #f4f4f5; --muted: #a1a1aa; --line: #2a2a2e; --button: #f4f4f5; --on-button: #0b0b0c; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+    main { min-height: 100vh; max-width: 440px; margin: 0 auto; padding: 48px 20px; display: flex; flex-direction: column; justify-content: center; gap: 20px; text-align: center; }
+    img { align-self: center; border-radius: 20px; }
+    h1 { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0; }
+    p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .code { font-size: 34px; font-weight: 600; letter-spacing: 4px; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; user-select: all; font-variant-numeric: tabular-nums; }
+    a.button { display: block; padding: 15px 20px; border-radius: 28px; font-weight: 600; text-decoration: none; background: var(--button); color: var(--on-button); }
+    a.quiet { color: var(--ink); background: none; border: 1px solid var(--line); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <img src="assets/icon.png" width="84" height="84" alt="">
+  <h1 id="title">You're invited</h1>
+  <p id="line">A friend wants to read along with you on Story Heart, the diary for everything you read and listen to.</p>
+  <div class="code" id="code" hidden></div>
+  <a class="button" id="open" href="index.html" hidden>Open in Story Heart</a>
+  <a class="button quiet" href="index.html#get">Don't have it yet? Get Story Heart</a>
+  <p id="after" hidden>Once it's installed, open You, then Friends, and enter this code.</p>
+</main>
+<script>
+  // Only letters and digits ever reach the page or the app link.
+  var raw = new URLSearchParams(location.search).get('code') || '';
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  if (code.length === 8) {
+    var show = document.getElementById('code');
+    show.textContent = code.slice(0, 4) + ' ' + code.slice(4);
+    show.hidden = false;
+    var open = document.getElementById('open');
+    open.href = 'storyheart://friends?code=' + code;
+    open.hidden = false;
+    document.getElementById('after').hidden = false;
+  } else {
+    document.getElementById('title').textContent = 'Story Heart';
+    document.getElementById('line').textContent = "This invite link isn't complete. Ask your friend to send it again.";
+  }
+</script>
+</body>
+</html>
